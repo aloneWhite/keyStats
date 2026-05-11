@@ -149,6 +149,29 @@
 "import.success.message.overwrite" = "Statistics data has been imported and replaced successfully.";
 "import.success.message.merge" = "Statistics data has been imported and merged successfully.";
 
+"lanMerge.title" = "LAN Merge";
+"lanMerge.subtitle" = "Discover nearby KeyStats devices and request their aggregate records for local merge.";
+"lanMerge.refresh" = "Refresh";
+"lanMerge.request" = "Request Merge";
+"lanMerge.empty" = "No compatible KeyStats devices found yet.";
+"lanMerge.statusFormat" = "This device: %@ · discovered %d";
+"lanMerge.requesting" = "Waiting for the other device to approve...";
+"lanMerge.success" = "Records merged successfully.";
+"lanMerge.failedFormat" = "Merge failed: %@";
+"lanMerge.incoming.title" = "LAN Merge Request";
+"lanMerge.incoming.messageFormat" = "%@ (%@) wants to merge this device's aggregate KeyStats records into their device. Allow once?";
+"lanMerge.incoming.allow" = "Allow Once";
+"lanMerge.incoming.deny" = "Deny";
+"lanMerge.compatibility.protocol" = "Unsupported LAN protocol";
+"lanMerge.compatibility.export" = "Unsupported export format";
+"lanMerge.error.noHTTPPort" = "LAN merge listener is not ready.";
+"lanMerge.error.invalidURL" = "Invalid device address.";
+"lanMerge.error.denied" = "Request denied.";
+"lanMerge.error.unsupported" = "Unsupported LAN merge version.";
+"lanMerge.error.invalidResponse" = "Invalid response from device.";
+"lanMerge.error.payloadTooLarge" = "The received payload is too large.";
+"lanMerge.error.invalidPayload" = "The received payload is invalid.";
+
 "about.author" = "Author";
 "about.version" = "Version %@ (%@)";
 

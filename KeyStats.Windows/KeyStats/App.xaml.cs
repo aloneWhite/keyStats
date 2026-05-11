@@ -859,6 +859,16 @@ public partial class App : System.Windows.Application
         CaptureEvent("click", statsManager, properties);
     }
 
+    public void TrackEvent(string eventName, Dictionary<string, object?>? extraProperties = null)
+    {
+        if (_postHogClient == null)
+        {
+            return;
+        }
+
+        CaptureEvent(eventName, StatsManager.Instance, extraProperties);
+    }
+
     /// <summary>
     /// 获取 App 实例（用于其他类调用追踪方法）
     /// </summary>

@@ -68,6 +68,25 @@ public static class Strings
     public static string Settings_DistanceCalibrationDesc => Get(nameof(Settings_DistanceCalibrationDesc));
     public static string Settings_VersionFormat => Get(nameof(Settings_VersionFormat));
     public static string Settings_OpenGitHubFailedMessage => Get(nameof(Settings_OpenGitHubFailedMessage));
+    public static string LanMerge_Title => Get(nameof(LanMerge_Title));
+    public static string LanMerge_Subtitle => Get(nameof(LanMerge_Subtitle));
+    public static string LanMerge_SettingsDescription => Get(nameof(LanMerge_SettingsDescription));
+    public static string LanMerge_Refresh => Get(nameof(LanMerge_Refresh));
+    public static string LanMerge_Request => Get(nameof(LanMerge_Request));
+    public static string LanMerge_Empty => Get(nameof(LanMerge_Empty));
+    public static string LanMerge_StatusFormat => Get(nameof(LanMerge_StatusFormat));
+    public static string LanMerge_Requesting => Get(nameof(LanMerge_Requesting));
+    public static string LanMerge_Success => Get(nameof(LanMerge_Success));
+    public static string LanMerge_FailedFormat => Get(nameof(LanMerge_FailedFormat));
+    public static string LanMerge_IncomingTitle => Get(nameof(LanMerge_IncomingTitle));
+    public static string LanMerge_IncomingMessageFormat => Get(nameof(LanMerge_IncomingMessageFormat));
+    public static string LanMerge_CompatibilityProtocol => Get(nameof(LanMerge_CompatibilityProtocol));
+    public static string LanMerge_CompatibilityExport => Get(nameof(LanMerge_CompatibilityExport));
+    public static string LanMerge_ErrorDenied => Get(nameof(LanMerge_ErrorDenied));
+    public static string LanMerge_ErrorUnsupported => Get(nameof(LanMerge_ErrorUnsupported));
+    public static string LanMerge_ErrorInvalidResponse => Get(nameof(LanMerge_ErrorInvalidResponse));
+    public static string LanMerge_ErrorPayloadTooLarge => Get(nameof(LanMerge_ErrorPayloadTooLarge));
+    public static string LanMerge_ErrorInvalidPayload => Get(nameof(LanMerge_ErrorInvalidPayload));
 
     public static string Stats_TodayHeader => Get(nameof(Stats_TodayHeader));
     public static string Stats_KeyPresses => Get(nameof(Stats_KeyPresses));

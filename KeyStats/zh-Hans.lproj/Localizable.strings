@@ -149,6 +149,29 @@
 "import.success.message.overwrite" = "统计数据已成功导入并覆盖。";
 "import.success.message.merge" = "统计数据已成功导入并合并累加。";
 
+"lanMerge.title" = "局域网合并";
+"lanMerge.subtitle" = "发现附近的 KeyStats 设备，并申请将对方授权的聚合记录合并到本机。";
+"lanMerge.refresh" = "刷新";
+"lanMerge.request" = "申请合并";
+"lanMerge.empty" = "暂未发现兼容的 KeyStats 设备。";
+"lanMerge.statusFormat" = "本机：%@ · 已发现 %d 台";
+"lanMerge.requesting" = "正在等待对方设备确认...";
+"lanMerge.success" = "记录已成功合并。";
+"lanMerge.failedFormat" = "合并失败：%@";
+"lanMerge.incoming.title" = "局域网合并申请";
+"lanMerge.incoming.messageFormat" = "%@（%@）想将本机的 KeyStats 聚合记录合并到对方设备。是否允许一次？";
+"lanMerge.incoming.allow" = "允许一次";
+"lanMerge.incoming.deny" = "拒绝";
+"lanMerge.compatibility.protocol" = "不支持的局域网协议";
+"lanMerge.compatibility.export" = "不支持的导出格式";
+"lanMerge.error.noHTTPPort" = "局域网合并监听尚未就绪。";
+"lanMerge.error.invalidURL" = "设备地址无效。";
+"lanMerge.error.denied" = "请求已被拒绝。";
+"lanMerge.error.unsupported" = "不支持的局域网合并版本。";
+"lanMerge.error.invalidResponse" = "设备返回了无效响应。";
+"lanMerge.error.payloadTooLarge" = "收到的数据过大。";
+"lanMerge.error.invalidPayload" = "收到的数据无效。";
+
 "about.author" = "作者";
 "about.version" = "版本 %@ (%@)";
 

@@ -60,4 +60,7 @@ public class AppSettings
 
     [JsonPropertyName("languagePreference")]
     public string LanguagePreference { get; set; } = "system";  // "system" | "zh-Hans" | "en"
+
+    [JsonPropertyName("lanMergeDeviceId")]
+    public string? LanMergeDeviceId { get; set; }
 }

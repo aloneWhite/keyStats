@@ -38,7 +38,10 @@ let package = Package(
                 "KeyboardHeatmapWindowController.swift",
                 "StatsPopoverViewController.swift",
                 "SettingsWindowController.swift",
-                "MainWindowViewController.swift"
+                "MainWindowViewController.swift",
+                "LanMerge",
+                "LanMergeWindowController.swift",
+                "LanMergeViewController.swift"
             ],
             sources: ["AppStats.swift", "StatsModels.swift"]
         ),

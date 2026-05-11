@@ -42,6 +42,10 @@
 		A1000031 /* KeyboardHeatmapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000031 /* KeyboardHeatmapViewController.swift */; };
 		A1000032 /* StatsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000032 /* StatsModels.swift */; };
 		A1000033 /* KPSDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000033 /* KPSDetailView.swift */; };
+		B1000001 /* LanMergeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000001 /* LanMergeModels.swift */; };
+		B1000002 /* LanMergeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000002 /* LanMergeService.swift */; };
+		B1000003 /* LanMergeWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000003 /* LanMergeWindowController.swift */; };
+		B1000004 /* LanMergeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000004 /* LanMergeViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -103,6 +107,10 @@
 		A2000031 /* KeyboardHeatmapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardHeatmapViewController.swift; sourceTree = "<group>"; };
 		A2000032 /* StatsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsModels.swift; sourceTree = "<group>"; };
 		A2000033 /* KPSDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KPSDetailView.swift; sourceTree = "<group>"; };
+		B2000001 /* LanMergeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanMerge/LanMergeModels.swift; sourceTree = "<group>"; };
+		B2000002 /* LanMergeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanMerge/LanMergeService.swift; sourceTree = "<group>"; };
+		B2000003 /* LanMergeWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanMergeWindowController.swift; sourceTree = "<group>"; };
+		B2000004 /* LanMergeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanMergeViewController.swift; sourceTree = "<group>"; };
 		A3000001 /* KeyStats.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeyStats.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A3000003 /* KeyStats.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyStats.entitlements; sourceTree = "<group>"; };
@@ -167,6 +175,10 @@
 				A2000032 /* StatsModels.swift */,
 				A2000004 /* MenuBarController.swift */,
 				A2000033 /* KPSDetailView.swift */,
+				B2000001 /* LanMergeModels.swift */,
+				B2000002 /* LanMergeService.swift */,
+				B2000003 /* LanMergeWindowController.swift */,
+				B2000004 /* LanMergeViewController.swift */,
 				A2000005 /* StatsPopoverViewController.swift */,
 				A2000024 /* AppStatsWindowController.swift */,
 				A2000025 /* AppStatsViewController.swift */,
@@ -337,6 +349,10 @@
 				A1000032 /* StatsModels.swift in Sources */,
 				A1000004 /* MenuBarController.swift in Sources */,
 				A1000033 /* KPSDetailView.swift in Sources */,
+				B1000001 /* LanMergeModels.swift in Sources */,
+				B1000002 /* LanMergeService.swift in Sources */,
+				B1000003 /* LanMergeWindowController.swift in Sources */,
+				B1000004 /* LanMergeViewController.swift in Sources */,
 				A1000005 /* StatsPopoverViewController.swift in Sources */,
 				A1000024 /* AppStatsWindowController.swift in Sources */,
 				A1000025 /* AppStatsViewController.swift in Sources */,

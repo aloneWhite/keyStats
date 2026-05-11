@@ -3,13 +3,15 @@
 **Project Type**: macOS Native Menu Bar Application
 **Language**: Swift 5.0
 **Target**: macOS 13.0+ (Ventura)
-**Architecture**: Event-driven singleton pattern with AppKit UI
+**Architecture**: AppKit menu bar UI + LaunchAgent helper + XPC event pipeline
 
 ## Quick Context
 
 KeyStats is a privacy-focused macOS menu bar app that tracks keyboard/mouse statistics (counts only, no content logging). Core components:
 
-- `InputMonitor`: Global event tap for keyboard/mouse monitoring
+- `KeyStatsHelper`: LaunchAgent helper that owns the Accessibility-privileged global event tap
+- `HelperSupervisor` / `HelperXPCClient`: helper install, launchd registration, XPC connection, permission prompt
+- `RemoteEventProcessor`: helper payload decoding and event-to-stats translation
 - `StatsManager`: Data aggregation and persistence (UserDefaults)
 - `MenuBarController`: Status bar UI with compact dual-line display
 - `StatsPopoverViewController`: Detailed statistics panel
@@ -38,8 +40,8 @@ New feature request?
 │  ├─ Menu bar display? → Update MenuBarController
 │  └─ Detail panel? → Update StatsPopoverViewController
 ├─ Statistics tracking?
-│  ├─ New metric? → Update StatsManager.Stats struct + persistence
-│  └─ New event type? → Update InputMonitor event callbacks
+│  ├─ New metric? → Update DailyStats/AppStats + StatsManager persistence
+│  └─ New event type? → Update KeyStatsHelper payload production + RemoteEventProcessor consumption
 ├─ Data persistence? → Update StatsManager Codable conformance
 └─ Permissions needed? → Update Info.plist + AppDelegate
 ```
@@ -49,9 +51,10 @@ New feature request?
 ```
 Issue type?
 ├─ No statistics updating?
-│  ├─ Check: AXIsProcessTrusted() returns true
-│  ├─ Check: InputMonitor.isMonitoring is true
-│  └─ Check: Event tap is active (not nil)
+│  ├─ Check: helper Accessibility permission is granted
+│  ├─ Check: HelperXPCClient is connected
+│  ├─ Check: KeyStatsHelper EventTapController.start succeeds
+│  └─ Check: RemoteEventProcessor is receiving payloads
 ├─ UI not updating?
 │  ├─ Verify: Updates on DispatchQueue.main
 │  └─ Check: menuBarUpdateHandler is set
@@ -127,8 +130,10 @@ xcodebuild -project KeyStats.xcodeproj -scheme KeyStats -configuration Release b
 ### Testing
 
 ```bash
-# Currently no automated tests
-# When adding: Use XCTest framework in separate Tests target
+# SwiftPM unit tests for pure model/key-stat logic
+swift test
+
+# Xcode test/build workflows may also be used when the scheme is configured locally
 xcodebuild test -project KeyStats.xcodeproj -scheme KeyStats
 ```
 
@@ -228,14 +233,18 @@ func loadStats() -> Stats? {
 KeyStats/
 ├── AppDelegate.swift
 │   ├─ App lifecycle & menu bar setup
-│   ├─ Permission checking & request handling
+│   ├─ Helper bootstrap, permission prompts, analytics
 │   └─ Window/status bar initialization
 │
-├── InputMonitor.swift
-│   ├─ Global event tap creation (CGEvent.tapCreate)
-│   ├─ Keyboard event handling (keyDown)
-│   ├─ Mouse event handling (left/right clicks, movement)
-│   └─ 30Hz mouse sampling for performance
+├── HelperSupervisor.swift / HelperXPCClient.swift
+│   ├─ Helper install and LaunchAgent registration
+│   ├─ XPC handshake and reconnect handling
+│   └─ Accessibility permission prompt routing
+│
+├── RemoteEventProcessor.swift
+│   ├─ Helper payload decoding
+│   ├─ Keyboard layout and modifier translation
+│   └─ Event dispatch into StatsManager
 │
 ├── StatsManager.swift
 │   ├─ Statistics data model (Codable struct)
@@ -254,6 +263,16 @@ KeyStats/
     ├─ Detailed statistics display (all metrics)
     ├─ Reset button handling
     └─ Quit button handling
+
+KeyStatsHelper/
+├── EventTapController.swift
+│   ├─ Global event tap creation (CGEvent.tapCreate)
+│   ├─ Keyboard/mouse/scroll event capture
+│   └─ 30Hz mouse sampling for performance
+└── HelperXPCListener.swift
+    ├─ Mach service listener
+    ├─ Main-app peer validation
+    └─ Single active client session
 ```
 
 ---
@@ -262,22 +281,21 @@ KeyStats/
 
 ### Adding a New Statistic
 
-1. **Update Stats struct** in `StatsManager.swift`:
+1. **Update `DailyStats` in `StatsModels.swift` and persistence/aggregation in `StatsManager.swift`**:
 
 ```swift
-struct Stats: Codable {
+struct DailyStats: Codable {
     var newMetric: Int = 0  // Add new property
     // ... existing properties
 }
 ```
 
-2. **Add tracking logic** in `InputMonitor.swift`:
+2. **Add tracking logic in the helper payload path**:
 
 ```swift
-private let eventCallback: CGEventTapCallBack = { proxy, type, event, refcon in
-    // ... existing logic
-    StatsManager.shared.incrementNewMetric()  // Add call
-}
+// KeyStatsHelper/PayloadBuilder.swift emits any new payload fields.
+// KeyStats/RemoteEventProcessor.swift consumes them and calls:
+StatsManager.shared.incrementNewMetric()
 ```
 
 3. **Add increment method** in `StatsManager.swift`:
@@ -445,9 +463,10 @@ let lastResetDateKey = "lastResetDate"
 
 ### Project Documentation
 
-- [README.md](./README.md) - Chinese documentation
-- [README_EN.md](./README_EN.md) - English documentation
+- [README.md](./README.md) - English documentation
+- [README_ZH.md](./README_ZH.md) - Chinese documentation
 - [QUICKSTART.md](./QUICKSTART.md) - Quick start guide
+- [docs/development/project-map.md](./docs/development/project-map.md) - Current architecture and development map
 
 ---
 

@@ -224,4 +224,25 @@
   <data name="Confirm_DefaultMessage" xml:space="preserve"><value>确定要执行此操作吗？</value></data>
   <data name="Confirm_DefaultTitle" xml:space="preserve"><value>确认</value></data>
   <data name="Confirm_DefaultConfirm" xml:space="preserve"><value>确定</value></data>
+
+  <!-- LAN Merge -->
+  <data name="LanMerge_Title" xml:space="preserve"><value>局域网合并</value></data>
+  <data name="LanMerge_Subtitle" xml:space="preserve"><value>发现附近的 KeyStats 设备，并申请将对方授权的聚合记录合并到本机。</value></data>
+  <data name="LanMerge_SettingsDescription" xml:space="preserve"><value>发现同一网络中的设备，并合并已授权的记录</value></data>
+  <data name="LanMerge_Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="LanMerge_Request" xml:space="preserve"><value>申请合并</value></data>
+  <data name="LanMerge_Empty" xml:space="preserve"><value>暂未发现兼容的 KeyStats 设备。</value></data>
+  <data name="LanMerge_StatusFormat" xml:space="preserve"><value>本机：{0} · 已发现 {1} 台</value></data>
+  <data name="LanMerge_Requesting" xml:space="preserve"><value>正在等待对方设备确认...</value></data>
+  <data name="LanMerge_Success" xml:space="preserve"><value>记录已成功合并。</value></data>
+  <data name="LanMerge_FailedFormat" xml:space="preserve"><value>合并失败：{0}</value></data>
+  <data name="LanMerge_IncomingTitle" xml:space="preserve"><value>局域网合并申请</value></data>
+  <data name="LanMerge_IncomingMessageFormat" xml:space="preserve"><value>{0}（{1}）想将本机的 KeyStats 聚合记录合并到对方设备。是否允许一次？</value></data>
+  <data name="LanMerge_CompatibilityProtocol" xml:space="preserve"><value>不支持的局域网协议</value></data>
+  <data name="LanMerge_CompatibilityExport" xml:space="preserve"><value>不支持的导出格式</value></data>
+  <data name="LanMerge_ErrorDenied" xml:space="preserve"><value>请求已被拒绝。</value></data>
+  <data name="LanMerge_ErrorUnsupported" xml:space="preserve"><value>不支持的局域网合并版本。</value></data>
+  <data name="LanMerge_ErrorInvalidResponse" xml:space="preserve"><value>设备返回了无效响应。</value></data>
+  <data name="LanMerge_ErrorPayloadTooLarge" xml:space="preserve"><value>收到的数据过大。</value></data>
+  <data name="LanMerge_ErrorInvalidPayload" xml:space="preserve"><value>收到的数据无效。</value></data>
 </root>

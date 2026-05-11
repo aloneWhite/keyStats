@@ -79,6 +79,16 @@ public partial class SettingsWindow : Window
         App.CurrentApp?.ExportData();
     }
 
+    private void LanMerge_Click(object sender, RoutedEventArgs e)
+    {
+        App.CurrentApp?.TrackClick("open_lan_merge");
+        var window = new LanMergeWindow
+        {
+            Owner = this
+        };
+        window.Show();
+    }
+
     private void NotificationSettings_Click(object sender, RoutedEventArgs e)
     {
         App.CurrentApp?.TrackClick("open_notification_settings");

@@ -50,6 +50,7 @@ final class SettingsViewController: NSViewController, NSTextFieldDelegate {
     private var resetButton: NSButton!
     private var importButton: NSButton!
     private var exportButton: NSButton!
+    private var lanMergeButton: NSButton!
     private var mouseDistanceCalibrationButton: NSButton!
     private var showThresholdsButton: NSSwitch!
     private var thresholdStack: NSStackView!
@@ -380,6 +381,12 @@ final class SettingsViewController: NSViewController, NSTextFieldDelegate {
         importButton.bezelStyle = .rounded
         importButton.controlSize = .regular
 
+        lanMergeButton = NSButton(title: NSLocalizedString("lanMerge.title", comment: ""),
+                                  target: self,
+                                  action: #selector(openLanMerge))
+        lanMergeButton.bezelStyle = .rounded
+        lanMergeButton.controlSize = .regular
+
         resetButton = NSButton(title: NSLocalizedString("button.reset", comment: ""),
                                target: self,
                                action: #selector(resetStats))
@@ -388,7 +395,7 @@ final class SettingsViewController: NSViewController, NSTextFieldDelegate {
         resetButton.bezelColor = nil
         resetButton.contentTintColor = nil
 
-        let actionStack = NSStackView(views: [mouseDistanceCalibrationButton, importButton, exportButton, resetButton])
+        let actionStack = NSStackView(views: [mouseDistanceCalibrationButton, importButton, exportButton, lanMergeButton, resetButton])
         actionStack.orientation = .horizontal
         actionStack.alignment = .centerY
         actionStack.spacing = 10
@@ -1032,6 +1039,11 @@ final class SettingsViewController: NSViewController, NSTextFieldDelegate {
         guard let url = githubRepositoryURL else { return }
         AppDelegate.trackClick("open_github_repository")
         NSWorkspace.shared.open(url)
+    }
+
+    @objc private func openLanMerge() {
+        AppDelegate.trackClick("open_lan_merge")
+        LanMergeWindowController.shared.show()
     }
 
     @objc private func resetStats() {
